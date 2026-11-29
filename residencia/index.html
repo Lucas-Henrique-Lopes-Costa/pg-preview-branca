@@ -271,7 +271,7 @@ fbq('init','1348927197430045');fbq('track','PageView');
 
 <script>
   // TROCAR pelo checkout do produto Residência Permanente (R$ 87) na Kiwify
-  var CHECKOUT = "https://pay.kiwify.com.br/jcgYlnZ";
+  var CHECKOUT = "https://academy.dr.rafaolorenzatto.com.br/checkout/ebook-paraguai-residencia";
   document.querySelectorAll('[data-checkout]').forEach(function(a){ a.setAttribute('href', CHECKOUT); });
   document.querySelectorAll('.cta-buy').forEach(function(b){ b.addEventListener('click',function(){ if(window.fbq) fbq('track','InitiateCheckout',{content_name:'Residência Permanente no Paraguai',value:87,currency:'BRL'}); }); });
 </script>

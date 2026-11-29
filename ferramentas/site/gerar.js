@@ -1331,6 +1331,189 @@ ${topo('sobre')}
 ${rodape()}${SCRIPTS}`;
 }
 
+
+// ───────────── Guia (e-books) ─────────────
+const CK_RES = 'https://academy.dr.rafaolorenzatto.com.br/checkout/ebook-paraguai-residencia';
+const CK_EMP = 'https://academy.dr.rafaolorenzatto.com.br/checkout/ebook-paraguai-empregos';
+const CK_DUO = 'https://pay.kiwify.com.br/VE69n08';
+const VSL_ID = '61U5Qr99Na0';
+const ok = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+
+function guia() {
+  const faq = [
+    ['Eu realmente consigo fazer sozinho?', 'Sim. O material foi organizado exatamente para isso: te dar a sequência, os documentos e os cuidados na ordem certa. A execução é sua, mas você segue um caminho já validado pela nossa equipe.'],
+    ['Preciso falar espanhol?', 'Não é obrigatório. O guia explica em português o que fazer em cada órgão. Um espanhol básico ajuda no dia a dia, mas o processo está todo mapeado para você.'],
+    ['O processo é legal?', 'Totalmente. Tudo é feito dentro da Lei de Migração vigente do Paraguai, sem atalhos nem processos irregulares.'],
+    ['Como recebo o material?', 'O acesso é imediato após a compra, direto no seu e-mail. Os e-books são em PDF, para ler no celular ou no computador.'],
+    ['E se eu quiser a assessoria completa depois?', 'Perfeito. Muita gente começa pelo guia e depois decide contratar a nossa equipe para conduzir tudo. Você fala com um especialista quando quiser.'],
+  ];
+  const beneficios = [
+    ['01', 'Passo a passo real', 'A mesma sequência que usamos: do preparo dos documentos no Brasil até a retirada da cédula paraguaia.'],
+    ['02', 'Checklist anti-reprovação', 'Os erros que mais reprovam processos, e como evitar cada um antes de protocolar.'],
+    ['03', 'Órgãos e custos', 'Quais órgãos visitar, o que levar em cada um, horários e valores aproximados. Sem surpresas.'],
+    ['04', 'Organização da pasta', 'Como montar a pasta física e digital para ser atendido rápido e passar profissionalismo nos órgãos.'],
+    ['05', 'Comprovação financeira', 'Quanto e como comprovar renda, com exemplos reais de casos aprovados e recusados.'],
+    ['06', 'Trabalho no Paraguai', 'Um guia extra com as plataformas de emprego e um acesso direto para ver vagas e salários reais.'],
+  ];
+  const card = (tag, titulo, sub, itens, preco, dia, href, destaque = false, de = '') => `
+      <article class="gd-oferta${destaque ? ' gd-oferta-dest' : ''}">
+        ${destaque ? '<span class="gd-selo">Melhor escolha · leve os 2</span>' : ''}
+        <p class="gd-tag">${tag}</p>
+        <h3>${titulo}</h3>
+        <p class="gd-sub">${sub}</p>
+        <ul class="gd-check">${itens.map(i => `<li>${ok}${i}</li>`).join('')}</ul>
+        <div class="gd-preco">
+          ${de ? `<s>de ${de}</s>` : ''}
+          <b>${preco}</b><span>à vista · acesso vitalício</span>
+          <small>menos de ${dia} por dia, o preço de um café</small>
+        </div>
+        <a class="btn ${destaque ? 'btn-verde' : 'btn-linha'} btn-bloco" href="${href}">${destaque ? 'Garantir os 2 com desconto' : 'Quero este guia'}</a>
+      </article>`;
+  return `${head({
+    titulo: 'Guia Oficial · Imigração para o Paraguai por conta própria · Paraguai Global Group',
+    descricao: 'O passo a passo que a nossa assessoria usa para dar residência no Paraguai, agora nas suas mãos. Faça o seu processo com autonomia, no seu tempo. Guia oficial da Paraguai Global Group, por Rafael Lorenzatto.',
+    url: 'https://paraguaiglobalgroup.com/guia/',
+  })}
+</head>
+<body class="pg-guia">
+${topo('guia')}
+
+<section class="gd-capa">
+  <div class="wrap gd-capa-in">
+    <div class="gd-capa-txt">
+      <p class="rotulo">Guia oficial · Residência · Cédula · Emprego</p>
+      <h1>Faça a sua imigração para o Paraguai <em>por conta própria</em>, com o mesmo método da nossa assessoria.</h1>
+      <p class="sub">Ainda não é a hora de contratar uma assessoria completa? Este é o passo a passo que a nossa equipe usa em Assunção, organizado para você seguir sozinho, no seu tempo, sem se perder no processo.</p>
+      <div class="acoes gd-acoes-desk">
+        <a class="btn btn-verde" href="#oferta">Quero meu guia</a>
+        <a class="capa-link" href="#conteudo">O que tem dentro <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="gd-vsl-box">
+      <p class="gd-assista">▶ Assista antes de continuar</p>
+      <div class="gd-vsl">
+        <iframe id="vsl-frame" src="https://www.youtube.com/embed/${VSL_ID}?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0&amp;modestbranding=1&amp;controls=1" title="Paraguai Global Group · Guia de Imigração no Paraguai" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        <button id="vsl-unmute" type="button" aria-label="Ativar o som do vídeo"><span>🔊</span>Toque para ativar o som</button>
+      </div>
+      <div class="acoes gd-acoes-mob">
+        <a class="btn btn-verde btn-bloco" href="#oferta">Quero meu guia</a>
+      </div>
+      <ul class="gd-selos">
+        <li>${ok}100% dentro da lei</li><li>${ok}Equipe em Assunção</li><li>${ok}~3 mi de seguidores</li><li>${ok}Acesso imediato</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap gd-carta">
+    <p class="rotulo">A real sobre o processo</p>
+    <h2>Recebi milhares de mensagens de gente que quer vir pro Paraguai, <span class="ouro">mas ainda não pode pagar uma assessoria completa.</span></h2>
+    <div class="gd-carta-txt">
+      <p>Todo dia chegam directs no meu Instagram: “Rafael, eu quero muito ir, mas não tenho como pagar uma reunião ou a assessoria agora”. E eu entendo, nem todo mundo está no mesmo momento.</p>
+      <p>Então eu resolvi criar um material que te guia de forma autônoma pelo processo de imigração. O mesmo caminho que a nossa equipe percorre aqui em Assunção, transformado num <b>passo a passo que você mesmo consegue seguir</b>.</p>
+      <p class="gd-frase">Você no comando. A gente te mostrando exatamente por onde ir.</p>
+      <p class="gd-assin"><img src="/pg-preview-branca/assets/site/rafael-oficial.jpg" alt="" /><span><b>Dr. Rafael Lorenzatto</b>Fundador e CEO · Paraguai Global Group</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-ice" id="conteudo">
+  <div class="wrap">
+    <div class="cabeca">
+      <div><p class="rotulo">Por que você vai conseguir</p><h2>Um processo que parece complexo, <span class="ouro">organizado para você não errar.</span></h2></div>
+      <p>O que trava a maioria não é falta de capacidade, é falta de método. Aqui você recebe a sequência certa, os documentos certos e os cuidados que evitam reprovação.</p>
+    </div>
+    <div class="gd-benef">
+      ${beneficios.map(([n, t, d]) => `<div class="gd-b"><span>${n}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}
+    </div>
+    <p class="gd-nota">O material te dá autonomia e direção, a execução é sua. Se em algum momento você quiser que a gente conduza tudo, a assessoria completa continua disponível.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="escuro gd-autor">
+      <figure><img src="/pg-preview-branca/assets/site/rafael-bandeiras.jpg" alt="Dr. Rafael Lorenzatto" loading="lazy" /></figure>
+      <div>
+        <p class="rotulo">Quem está te guiando</p>
+        <h2>Dr. Rafael Lorenzatto</h2>
+        <p>Empresário, fundador e CEO da <b>Paraguai Global Group</b>. Estruturou a própria empresa no Paraguai e hoje vive entre Assunção e São Paulo, ajudando brasileiros a conquistar a residência, internacionalizar patrimônio e recomeçar no país.</p>
+        <p>Cerca de 3 milhões de pessoas acompanham o dia a dia dele nas redes. Este guia é a versão prática de tudo que ele e a equipe fazem aqui dentro.</p>
+        <div class="gd-autor-num"><div><b>+130 mil</b><span>clientes no mundo todo</span></div><div><b>+1.500</b><span>documentações e cédulas entregues</span></div><div><b>BR · PY</b><span>vive entre os dois</span></div></div>
+        <a class="btn btn-verde" href="#oferta">Quero aprender o método</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-ice">
+  <div class="wrap">
+    <div class="cabeca">
+      <div><p class="rotulo">O que você recebe</p><h2>Dois guias <span class="ouro">que se completam.</span></h2></div>
+      <p>Um para conquistar a sua residência. Outro para você entender como trabalhar e gerar renda no Paraguai.</p>
+    </div>
+    <div class="gd-livros">
+      <div class="gd-livro">
+        <img src="/pg-preview-branca/assets/covers/residencia-permanente.png" alt="Capa do e-book Residência Permanente no Paraguai" loading="lazy" />
+        <div><p class="gd-tag">E-book 01</p><h3>Residência Permanente no Paraguai</h3><p>O kit completo, do Brasil à cédula paraguaia.</p>
+        <ul class="gd-check">${['Checklist de documentos (Brasil e Paraguai)', 'Cronograma completo do processo', 'Órgãos, custos e horários', 'Checklist anti-reprovação', 'Modelo de organização da pasta', 'Guia de comprovação financeira'].map(i => `<li>${ok}${i}</li>`).join('')}</ul></div>
+      </div>
+      <div class="gd-livro">
+        <img src="/pg-preview-branca/assets/covers/empregos-paraguai.png" alt="Capa do e-book Oportunidades de Emprego no Paraguai" loading="lazy" />
+        <div><p class="gd-tag">E-book 02 · Bônus</p><h3>Oportunidades de Emprego no Paraguai</h3><p>Para quem quer trabalhar e gerar renda no país.</p>
+        <ul class="gd-check">${['As 5 principais plataformas de vagas', 'Para quem é cada uma', 'Acesso direto para ver vagas e salários', 'Como se candidatar do jeito certo'].map(i => `<li>${ok}${i}</li>`).join('')}</ul>
+        <p class="gd-segredo"><b>Acesso exclusivo:</b> dentro do guia de empregos tem um caminho direto para ver as vagas abertas hoje no Paraguai e os salários praticados.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap gd-pra">
+    <div class="gd-pra-sim"><p class="rotulo">É para você se…</p><ul class="gd-check">${['Você quer vir pro Paraguai e prefere começar por conta própria', 'Quer clareza total do processo antes de investir mais', 'Busca fazer tudo dentro da lei, sem atalhos arriscados', 'Quer também mapear oportunidades de trabalho no país'].map(i => `<li>${ok}${i}</li>`).join('')}</ul></div>
+    <div class="gd-pra-nao"><p class="rotulo">Talvez não seja se…</p><ul>${['Você quer que alguém faça 100% do processo por você (nesse caso, a <a href="/pg-preview-branca/#planos">assessoria completa</a> é o caminho)', 'Não pretende seguir um passo a passo e prefere delegar tudo', 'Espera um resultado sem colocar a mão na massa'].map(i => `<li>${i}</li>`).join('')}</ul></div>
+  </div>
+</section>
+
+<section class="sec sec-ice" id="oferta">
+  <div class="wrap">
+    <div class="gd-of-cab"><p class="rotulo">Acesso imediato</p><h2>Comece a sua imigração <span class="ouro">hoje mesmo.</span></h2><p>Escolha o guia que você precisa agora, ou leve os dois com desconto.</p></div>
+    <div class="gd-ofertas">
+      ${card('E-book 01', 'Residência Permanente no Paraguai', 'Do Brasil à cédula paraguaia, passo a passo.', ['Checklist de documentos (Brasil e Paraguai)', 'Cronograma, órgãos e custos', 'Checklist anti-reprovação', 'Organização da pasta + comprovação financeira'], 'R$ 67', 'R$ 2,23', CK_RES)}
+      ${card('E-books 01 + 02', 'Guia de Imigração + Guia de Empregos', 'Os dois e-books juntos, com desconto. Acesso imediato e vitalício.', ['Tudo do guia de Residência', 'Tudo do guia de Empregos', 'Acesso direto às vagas e salários', 'Economize R$ 37'], 'R$ 97', 'R$ 3,23', CK_DUO, true, 'R$ 134')}
+      ${card('E-book 02 · Bônus', 'Oportunidades de Emprego no Paraguai', 'As vagas, os valores e por onde começar.', ['As 5 principais plataformas de vagas', 'Para quem é cada uma', 'Acesso direto às vagas e salários', 'Como se candidatar do jeito certo'], 'R$ 67', 'R$ 2,23', CK_EMP)}
+    </div>
+    <p class="gd-garantia">${ok}Pagamento seguro · ${ok}Acesso imediato · ${ok}Compra garantida</p>
+    <p class="gd-aviso">Material informativo de apoio. A execução do processo é de responsabilidade do comprador. Para acompanhamento completo, conheça a assessoria da Paraguai Global Group.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap faq-grid">
+    <div class="faq-cab"><p class="rotulo">Perguntas frequentes</p><h2>Ficou alguma dúvida?</h2><p style="color:var(--muted);margin-top:14px">Se preferir, fale direto com a nossa equipe no WhatsApp.</p></div>
+    <div class="faq">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+  </div>
+</section>
+
+${cta({ rotulo: 'Você não está sozinho no caminho', titulo: 'O Paraguai está mais perto do que você imagina. <span class="ouro">Comece agora.</span>', texto: 'E se em algum momento quiser dar o próximo passo, a equipe da Paraguai Global Group está em Assunção, pronta para conduzir o processo completo por você.', botao: 'Quero meu guia agora', href: '#oferta' }).replace(' target="_blank" rel="noreferrer"', '')}
+
+${rodape()}
+<script>
+  (function () {
+    var btn = document.getElementById('vsl-unmute'), frame = document.getElementById('vsl-frame');
+    if (btn && frame) btn.addEventListener('click', function () {
+      frame.src = 'https://www.youtube.com/embed/${VSL_ID}?autoplay=1&mute=0&playsinline=1&rel=0&modestbranding=1&controls=1';
+      btn.remove();
+    });
+    function on(sel, fn) { document.querySelectorAll(sel).forEach(function (a) { a.addEventListener('click', fn); }); }
+    on('a[href*="kiwify.com"], a[href*="/checkout/"]', function () { if (window.fbq) fbq('track', 'InitiateCheckout'); });
+    on('a[href*="wa.me"]', function () { if (window.fbq) fbq('track', 'Lead'); });
+  })();
+</script>
+${SCRIPTS}`;
+}
+
 // ───────────── Escrita ─────────────
 fs.writeFileSync(path.join(RAIZ, 'index.html'), home());
 for (const p of PLANOS) {
@@ -1339,4 +1522,5 @@ for (const p of PLANOS) {
   fs.writeFileSync(path.join(dir, 'index.html'), paginaPlano(p));
 }
 fs.writeFileSync(path.join(RAIZ, 'sobre', 'index.html'), sobre());
+fs.writeFileSync(path.join(RAIZ, 'guia', 'index.html'), guia());
 console.log('ok: sobre + index.html +', PLANOS.map(p => 'planos/' + p.slug).join(', '));
