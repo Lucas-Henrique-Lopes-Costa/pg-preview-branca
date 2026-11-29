@@ -1400,9 +1400,6 @@ ${topo('guia')}
       <div class="acoes gd-acoes-mob">
         <a class="btn btn-verde btn-bloco" href="#oferta">Quero meu guia</a>
       </div>
-      <ul class="gd-selos">
-        <li>${ok}100% dentro da lei</li><li>${ok}Equipe em Assunção</li><li>${ok}~3 mi de seguidores</li><li>${ok}Acesso imediato</li>
-      </ul>
     </div>
   </div>
 </section>
