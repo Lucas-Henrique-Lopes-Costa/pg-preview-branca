@@ -1457,12 +1457,12 @@ ${topo('guia')}
     </div>
     <div class="gd-livros">
       <div class="gd-livro">
-        <img src="/pg-preview-branca/assets/covers/residencia-permanente.png" alt="Capa do e-book Residência Permanente no Paraguai" loading="lazy" />
+        <img src="/pg-preview-branca/assets/covers/ebook-residencia-v2.webp" alt="Capa do e-book Residência Permanente no Paraguai" loading="lazy" />
         <div><p class="gd-tag">E-book 01</p><h3>Residência Permanente no Paraguai</h3><p>O kit completo, do Brasil à cédula paraguaia.</p>
         <ul class="gd-check">${['Checklist de documentos (Brasil e Paraguai)', 'Cronograma completo do processo', 'Órgãos, custos e horários', 'Checklist anti-reprovação', 'Modelo de organização da pasta', 'Guia de comprovação financeira'].map(i => `<li>${ok}${i}</li>`).join('')}</ul></div>
       </div>
       <div class="gd-livro">
-        <img src="/pg-preview-branca/assets/covers/empregos-paraguai.png" alt="Capa do e-book Oportunidades de Emprego no Paraguai" loading="lazy" />
+        <img src="/pg-preview-branca/assets/covers/ebook-empregos-v2.webp" alt="Capa do e-book Oportunidades de Emprego no Paraguai" loading="lazy" />
         <div><p class="gd-tag">E-book 02 · Bônus</p><h3>Oportunidades de Emprego no Paraguai</h3><p>Para quem quer trabalhar e gerar renda no país.</p>
         <ul class="gd-check">${['As 5 principais plataformas de vagas', 'Para quem é cada uma', 'Acesso direto para ver vagas e salários', 'Como se candidatar do jeito certo'].map(i => `<li>${ok}${i}</li>`).join('')}</ul>
         <p class="gd-segredo"><b>Acesso exclusivo:</b> dentro do guia de empregos tem um caminho direto para ver as vagas abertas hoje no Paraguai e os salários praticados.</p></div>
@@ -1553,15 +1553,18 @@ ${topo('parceiros')}
       <h1>Seus clientes querem o Paraguai. <em>Indique a Paraguai Global e ganhe comissão.</em></h1>
       <p class="sub">Escritórios de advocacia, contabilidades, consultores e profissionais que atendem quem busca residência, Plano B e proteção patrimonial. Você indica, nossa equipe em Assunção conduz tudo, e você é remunerado em cada venda.</p>
       <div class="acoes"><a class="btn btn-verde" href="#formulario">Quero ser parceiro</a><a class="capa-link" href="#como">Como funciona <span aria-hidden="true">→</span></a></div>
+      <img class="pc-mob" src="/pg-preview-branca/parceiros/img/parc-mob.jpg" alt="Parceria entre profissionais em Assunção" />
     </div>
-    <div class="pc-nums">
+  </div>
+</section>
+<section class="pc-faixa"><div class="wrap">
+  <div class="pc-nums">
       <div><b>+130 mil</b><span>clientes no mundo todo</span></div>
       <div><b>+1.500</b><span>documentações e cédulas entregues</span></div>
       <div><b>~3 mi</b><span>de seguidores acompanham o Rafael</span></div>
       <div><b>100%</b><span>dentro da Lei de Migração do Paraguai</span></div>
     </div>
-  </div>
-</section>
+</div></section>
 
 <section class="sec">
   <div class="wrap">
