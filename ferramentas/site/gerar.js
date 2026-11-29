@@ -299,6 +299,7 @@ function topo(ativo = '') {
       <a href="/pg-preview-branca/#como-funciona">Como funciona</a>
       <a href="/pg-preview-branca/realestate/">Imóveis</a>
       <a href="/pg-preview-branca/guia/">E-books</a>
+      <a href="/pg-preview-branca/parceiros/">Seja parceiro</a>
       <a href="/pg-preview-branca/sobre/">Quem somos</a>
       <a href="/pg-preview-branca/contato/">Contato</a>
       <a class="btn btn-verde btn-bloco" href="${WA}" target="_blank" rel="noreferrer">${I.zap}Faça sua pré-inscrição</a>
@@ -338,6 +339,7 @@ function rodape() {
         <a href="/pg-preview-branca/planos/signature/">Signature</a>
         <a href="/pg-preview-branca/realestate/">Imóveis</a>
         <a href="/pg-preview-branca/guia/">E-books</a>
+        <a href="/pg-preview-branca/parceiros/">Seja parceiro</a>
         <a href="/pg-preview-branca/sobre/">Quem somos</a>
         <a href="/pg-preview-branca/contato/">Contato</a>
         <a href="/pg-preview-branca/privacidade/">Privacidade</a>
@@ -1514,6 +1516,162 @@ ${rodape()}
 ${SCRIPTS}`;
 }
 
+
+// ───────────── Parceiros (hubs de indicação) ─────────────
+function parceiros() {
+  const src = fs.readFileSync(__filename, 'utf8');
+  const css = src.slice(src.indexOf('<style>\n#formulario{'), src.indexOf('</style>', src.indexOf('<style>\n#formulario{')) + 8);
+  const opt = (n, v, t = v) => `<label class="pgf-opt"><input type="radio" name="${n}" value="${v}"><span>${t}</span></label>`;
+  const chk = (n, v) => `<label class="pgf-opt"><input type="checkbox" name="${n}" value="${v}"><span>${v}</span></label>`;
+  const perfis = [
+    ['⚖️', 'Escritórios de advocacia', 'Direito de família, sucessório, tributário e empresarial. Seus clientes já perguntam sobre Plano B e proteção patrimonial.'],
+    ['📊', 'Contabilidades', 'Empresários que querem RUC, empresa no Paraguai ou otimizar a estrutura. Você já conhece o momento certo de cada cliente.'],
+    ['💼', 'Consultores e assessores de investimento', 'Clientes com patrimônio que buscam diversificação internacional e segurança jurídica.'],
+    ['🏠', 'Corretores de imóveis', 'Quem compra ou vende patrimônio grande muitas vezes está planejando uma mudança de país.'],
+    ['✈️', 'Agências de viagem e intercâmbio', 'Famílias que já estão olhando para fora e precisam de residência legal.'],
+    ['📣', 'Criadores de conteúdo e comunidades', 'Audiência interessada em liberdade, negócios e vida fora do Brasil.'],
+  ];
+  const passos = [
+    ['01', 'Cadastro', 'Você preenche o formulário e nossa equipe entra em contato para alinhar o modelo de parceria.'],
+    ['02', 'Link e materiais', 'Você recebe seu código de parceiro e materiais oficiais da Paraguai Global Group para apresentar aos clientes.'],
+    ['03', 'Indicação', 'Você indica o cliente. Nossa equipe em Assunção conduz todo o atendimento e o processo.'],
+    ['04', 'Comissão', 'A cada venda fechada a partir da sua indicação, você recebe a sua comissão.'],
+  ];
+  return `${head({
+    titulo: 'Seja parceiro · Paraguai Global Group',
+    descricao: 'Escritórios de advocacia, contabilidades, consultores e outros profissionais: torne-se um hub parceiro da Paraguai Global Group e ganhe comissão nas vendas que indicar.',
+    url: 'https://paraguaiglobalgroup.com/parceiros/',
+  })}
+</head>
+<body class="pg-parceiros">
+${topo('parceiros')}
+
+<section class="pc-capa">
+  <div class="wrap pc-capa-in">
+    <div>
+      <p class="rotulo">Programa de parceiros · Hubs</p>
+      <h1>Seus clientes querem o Paraguai. <em>Indique a Paraguai Global e ganhe comissão.</em></h1>
+      <p class="sub">Escritórios de advocacia, contabilidades, consultores e profissionais que atendem quem busca residência, Plano B e proteção patrimonial. Você indica, nossa equipe em Assunção conduz tudo, e você é remunerado em cada venda.</p>
+      <div class="acoes"><a class="btn btn-verde" href="#formulario">Quero ser parceiro</a><a class="capa-link" href="#como">Como funciona <span aria-hidden="true">→</span></a></div>
+    </div>
+    <div class="pc-nums">
+      <div><b>+130 mil</b><span>clientes no mundo todo</span></div>
+      <div><b>+1.500</b><span>documentações e cédulas entregues</span></div>
+      <div><b>~3 mi</b><span>de seguidores acompanham o Rafael</span></div>
+      <div><b>100%</b><span>dentro da Lei de Migração do Paraguai</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="cabeca"><div><p class="rotulo">Para quem é</p><h2>Quem pode ser <span class="ouro">um hub parceiro.</span></h2></div><p>Se você já tem clientes que confiam em você e que, cedo ou tarde, vão perguntar sobre o Paraguai, a parceria faz sentido.</p></div>
+    <div class="pc-perfis">${perfis.map(([i, t, d]) => `<div class="gd-b"><span class="pc-ico">${i}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+  </div>
+</section>
+
+<section class="sec sec-ice" id="como">
+  <div class="wrap">
+    <div class="cabeca"><div><p class="rotulo">Como funciona</p><h2>Você indica. <span class="ouro">A gente conduz.</span></h2></div><p>Você não precisa entender de imigração nem acompanhar o processo. Seu papel é conectar o cliente certo com a equipe certa.</p></div>
+    <div class="pc-passos">${passos.map(([n, t, d]) => `<div><span>${n}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+    <div class="pc-vant">
+      ${['Comissão em cada venda fechada a partir da sua indicação', 'Atendimento completo pela nossa equipe brasileira em Assunção', 'Seu cliente bem atendido reforça a sua reputação', 'Materiais oficiais e suporte direto do nosso time', 'Sem custo para se cadastrar', 'Planos de US$ 1.597 a US$ 11.497'].map(t => `<p>${ok}${t}</p>`).join('')}
+    </div>
+  </div>
+</section>
+
+<section class="pgf-sec" id="formulario">
+  <div class="pgf-wrap">
+    <div class="pgf-intro">
+      <p class="pgf-rot">Cadastro de parceiro</p>
+      <h2 class="pgf-tit">Vamos construir essa parceria juntos.</h2>
+      <p class="pgf-txt">Leva cerca de 1 minuto. Com essas respostas, nosso time de parcerias chega à conversa no WhatsApp já sabendo o seu perfil e o seu potencial de indicação.</p>
+    </div>
+    <form class="pgf" id="pcf" novalidate>
+      <div class="pgf-prog"><small id="pgf-passo">Passo 1 de 3</small><div class="pgf-bar"><i id="pgf-fill"></i></div></div>
+
+      <fieldset data-step="1">
+        <legend>Qual é a sua área de atuação?</legend>
+        <p class="pgf-hint">Escolha a que melhor descreve você ou a sua empresa.</p>
+        <div class="pgf-opts dois">
+          ${['Escritório de advocacia', 'Contabilidade', 'Consultoria / assessoria de investimentos', 'Corretora de imóveis', 'Agência de viagem / intercâmbio', 'Criador de conteúdo / comunidade', 'Despachante / documentação', 'Outro'].map(v => opt('area', v)).join('')}
+        </div>
+        <span class="pgf-q">Porte da sua operação</span>
+        <div class="pgf-opts dois">
+          ${['Atuo sozinho(a)', '2 a 10 pessoas', '11 a 50 pessoas', 'Mais de 50 pessoas'].map(v => opt('porte', v)).join('')}
+        </div>
+      </fieldset>
+
+      <fieldset data-step="2" hidden>
+        <legend>Sobre a sua carteira</legend>
+        <p class="pgf-hint">Isso nos ajuda a montar o modelo de parceria certo para você.</p>
+        <span class="pgf-q" style="margin-top:0">Quantos clientes ativos você atende, aproximadamente?</span>
+        <div class="pgf-opts dois">
+          ${['Até 50', '50 a 200', '200 a 1.000', 'Mais de 1.000'].map(v => opt('clientes', v)).join('')}
+        </div>
+        <span class="pgf-q">Seus clientes já perguntam sobre… <small>(marque quantos quiser)</small></span>
+        <div class="pgf-opts dois">
+          ${['Residência no Paraguai', 'Plano B / sair do Brasil', 'Empresa ou RUC no Paraguai', 'Proteção patrimonial', 'Investimentos no exterior', 'Ainda não perguntam'].map(v => chk('demanda', v)).join('')}
+        </div>
+        <span class="pgf-q">Quantas indicações você imagina fazer por mês?</span>
+        <div class="pgf-opts dois">
+          ${['1 a 2', '3 a 5', '6 a 10', 'Mais de 10'].map(v => opt('indicacoes', v)).join('')}
+        </div>
+      </fieldset>
+
+      <fieldset data-step="3" hidden>
+        <legend>Seus dados</legend>
+        <p class="pgf-hint">A conversa continua no WhatsApp com o nosso time de parcerias.</p>
+        <label class="pgf-campo">Nome completo<input name="nome" type="text" autocomplete="name" placeholder="Seu nome"></label>
+        <label class="pgf-campo">Empresa / escritório <small>(opcional)</small><input name="empresa" type="text" autocomplete="organization" placeholder="Nome da empresa"></label>
+        <label class="pgf-campo">Cidade e estado<input name="cidade" type="text" autocomplete="address-level2" placeholder="Ex.: Curitiba, PR"></label>
+        <label class="pgf-campo">E-mail<input name="email" type="text" inputmode="email" autocomplete="email" placeholder="voce@empresa.com.br"></label>
+        <label class="pgf-campo">Instagram ou site <small>(opcional)</small><input name="site" type="text" placeholder="@seuperfil ou site.com.br"></label>
+      </fieldset>
+
+      <p class="pgf-err" id="pgf-err" hidden></p>
+      <div class="pgf-nav"><button type="button" class="pgf-voltar" id="pgf-voltar" hidden>Voltar</button><span></span><button type="submit" class="pgf-btn" id="pgf-prox">Continuar <span aria-hidden="true">→</span></button></div>
+    </form>
+  </div>
+</section>
+${css}
+<script>
+(function(){
+  var f=document.getElementById('pcf');if(!f)return;
+  var passo=1,total=3,err=document.getElementById('pgf-err'),volt=document.getElementById('pgf-voltar'),prox=document.getElementById('pgf-prox');
+  function val(n){var e=f.querySelector('[name="'+n+'"]:checked')||f.querySelector('input[type=text][name="'+n+'"]');return e?e.value.trim():''}
+  function vals(n){return [].map.call(f.querySelectorAll('[name="'+n+'"]:checked'),function(e){return e.value})}
+  function mostra(){
+    f.querySelectorAll('fieldset').forEach(function(s){s.hidden=+s.dataset.step!==passo});
+    document.getElementById('pgf-passo').textContent='Passo '+passo+' de '+total;
+    document.getElementById('pgf-fill').style.width=(passo/total*100)+'%';
+    volt.hidden=passo===1;
+    prox.innerHTML=passo===total?'Enviar e falar no WhatsApp <span aria-hidden="true">→</span>':'Continuar <span aria-hidden="true">→</span>';
+    err.hidden=true;
+  }
+  var exige={1:[['area','sua área'],['porte','o porte']],2:[['clientes','quantos clientes'],['indicacoes','quantas indicações']],3:[['nome','seu nome'],['cidade','sua cidade'],['email','seu e-mail']]};
+  function ok(){var falta=exige[passo].filter(function(x){return !val(x[0])});
+    if(!falta.length&&passo===3&&!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(val('email'))){err.textContent='Confira o seu e-mail.';err.hidden=false;return false}
+    if(falta.length){err.textContent='Falta informar: '+falta.map(function(x){return x[1]}).join(', ')+'.';err.hidden=false;return false}return true}
+  volt.onclick=function(){passo--;mostra()};
+  f.addEventListener('submit',function(e){
+    e.preventDefault();if(!ok())return;
+    if(passo<total){passo++;mostra();f.scrollIntoView({behavior:'smooth',block:'start'});return}
+    var l=['Olá! Quero ser *parceiro* da Paraguai Global Group (cadastro pelo site).','','*Nome:* '+val('nome')];
+    if(val('empresa'))l.push('*Empresa:* '+val('empresa'));
+    l.push('*Cidade:* '+val('cidade'),'*E-mail:* '+val('email'),'*Área:* '+val('area'),'*Porte:* '+val('porte'),'*Clientes ativos:* '+val('clientes'),'*Indicações/mês:* '+val('indicacoes'));
+    if(vals('demanda').length)l.push('*Clientes perguntam sobre:* '+vals('demanda').join(', '));
+    if(val('site'))l.push('*Instagram/site:* '+val('site'));
+    try{if(window.fbq)fbq('track','Lead',{content_name:'parceiro'});if(window.gtag)gtag('event','generate_lead',{lead_type:'parceiro'})}catch(x){}
+    window.open('https://wa.me/5511924771370?text='+encodeURIComponent(l.join('\\n')),'_blank');
+  });
+  mostra();
+})();
+</script>
+
+${rodape()}${SCRIPTS}`;
+}
+
 // ───────────── Escrita ─────────────
 fs.writeFileSync(path.join(RAIZ, 'index.html'), home());
 for (const p of PLANOS) {
@@ -1523,4 +1681,6 @@ for (const p of PLANOS) {
 }
 fs.writeFileSync(path.join(RAIZ, 'sobre', 'index.html'), sobre());
 fs.writeFileSync(path.join(RAIZ, 'guia', 'index.html'), guia());
+fs.mkdirSync(path.join(RAIZ, 'parceiros'), { recursive: true });
+fs.writeFileSync(path.join(RAIZ, 'parceiros', 'index.html'), parceiros());
 console.log('ok: sobre + index.html +', PLANOS.map(p => 'planos/' + p.slug).join(', '));
