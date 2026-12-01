@@ -803,11 +803,13 @@ body.home .topo { background: rgba(246, 248, 245, .9); }
 .hist-num span { font-size: 13px; line-height: 1.4; color: rgba(255, 255, 255, .72); }
 .hist-pe { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 34px; }
 .hist-pe .aut-mais { margin-top: 0; }
-.hist-redes { display: flex; align-items: center; gap: 10px; }
-.hist-redes a { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(226, 179, 87, .45); color: #fff; transition: background .2s, color .2s, transform .2s; }
-.hist-redes a:hover { background: #e2b357; color: #00422a; transform: translateY(-2px); }
-.hist-redes svg { width: 18px; height: 18px; }
-.hist-redes span { margin-left: 8px; font-size: 13px; color: rgba(255, 255, 255, .7); }
+.hist-redes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: 640px; }
+.hist-redes > span { width: 100%; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #e2b357; margin-bottom: 4px; }
+.hist-redes a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 10px; border-radius: 999px; border: 1px solid rgba(226, 179, 87, .4); color: #fff; text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
+.hist-redes a em { font-style: normal; font-size: 13px; font-weight: 600; }
+.hist-redes svg { width: 16px; height: 16px; flex: none; color: #e2b357; }
+@media (hover: hover) { .hist-redes a:hover { background: #e2b357; color: #00422a; border-color: #e2b357; } .hist-redes a:hover svg { color: #00422a; } }
+@media (max-width: 600px) { .hist-redes { display: grid; grid-template-columns: 1fr; width: 100%; } .hist-redes > span { grid-column: 1 / -1; } .hist-redes a { min-width: 0; } .hist-redes a em { font-size: 14px; } .hist-redes a { padding: 11px 16px; } }
 /* revelação */
 .hist-js .historia .rev { opacity: 0; transform: translateY(36px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
 .hist-js .historia .rev.vis { opacity: 1; transform: none; }

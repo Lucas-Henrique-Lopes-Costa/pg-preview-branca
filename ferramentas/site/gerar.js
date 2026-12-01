@@ -6,6 +6,8 @@ const path = require('path');
 const RAIZ = path.resolve(__dirname, '../..');
 
 const WA = 'https://wa.me/5511924771370?text=' + encodeURIComponent('Olá, tudo bem? Vim pelo site, queria mais informações.');
+const FORM = '/#formulario';
+const formPlano = nome => '/?plano=' + encodeURIComponent(nome) + '#formulario';
 const waPlano = nome => 'https://wa.me/5511924771370?text=' + encodeURIComponent(`Olá! Vim pelo site e quero saber mais sobre o Plano ${nome}.`);
 
 // ───────────── Ícones (traço, 24px) ─────────────
@@ -121,7 +123,7 @@ const PLANOS = [
     itens: ['residencia', 'carne', 'apostila', 'equipe'],
     vindasTxt: 'São necessárias 3 vindas ao Paraguai. Combinamos as datas com você e organizamos a agenda de cada uma.',
     paraQuem: [
-      ['escudo', 'Quer um Plano B documentado', 'Ter a residência e a cédula paraguaia em mãos, prontas para quando precisar.'],
+      ['escudo', 'Quer um Plano B no menor investimento', 'Residência e cédula paraguaia em mãos, sem pressa: prazo de 6 a 8 meses e 3 vindas ao Paraguai.'],
       ['calendario', 'Quer começar com investimento menor', 'O essencial do processo, com entrada de 20% e o restante em 6x sem juros no cartão.'],
       ['seta', 'Vai estruturar o resto depois', 'Começa pela residência agora e estrutura empresa e banco no seu tempo.'],
     ],
@@ -141,8 +143,8 @@ const PLANOS = [
     itens: ['residencia', 'carne', 'apostila', 'equipe', 'motorista'],
     vindasTxt: 'São necessárias 2 vindas ao Paraguai. Combinamos as datas com você e organizamos a agenda, o motorista e o agente bilíngue de cada uma.',
     paraQuem: [
+      ['calendario', 'Tem pressa e quer conforto', 'Residência em cerca de 90 dias (no Básico são 6 a 8 meses), com só 2 vindas, motorista particular e agente bilíngue em Assunção.'],
       ['escudo', 'Quer um Plano B documentado', 'Ter a residência e a cédula paraguaia em mãos, prontas para quando precisar.'],
-      ['calendario', 'Quer resolver sem enrolação', 'Prazo estimado de 90 dias, com a equipe cuidando da burocracia por você.'],
       ['seta', 'Prefere começar pelo essencial', 'Começa pela residência agora e estrutura empresa e banco no seu tempo.'],
     ],
     faq: [
@@ -253,7 +255,7 @@ function head({ titulo, descricao, url, raiz = '/' }) {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/pg-preview-branca/assets/site/pg.css?v=2" />
+  <link rel="stylesheet" href="/pg-preview-branca/assets/site/pg.css?v=3" />
   <!-- Meta Pixel Code -->
   <script>
     !function (f, b, e, v, n, t, s) {
@@ -302,13 +304,13 @@ function topo(ativo = '') {
       <a href="/pg-preview-branca/parceiros/">Seja parceiro</a>
       <a href="/pg-preview-branca/sobre/">Quem somos</a>
       <a href="/pg-preview-branca/contato/">Contato</a>
-      <a class="btn btn-verde btn-bloco" href="${WA}" target="_blank" rel="noreferrer">${I.zap}Faça sua pré-inscrição</a>
+      <a class="btn btn-verde btn-bloco" href="${FORM}">${I.zap}Faça sua pré-inscrição</a>
     </div>
   </div>
 </header>`;
 }
 
-function cta({ rotulo = 'Próximo passo', titulo, texto, botao = 'Faça sua pré-inscrição', href = WA, produto = '' }) {
+function cta({ rotulo = 'Próximo passo', titulo, texto, botao = 'Faça sua pré-inscrição', href = FORM, produto = '' }) {
   return `
 <section class="sec cta">
   <div class="wrap">
@@ -319,7 +321,7 @@ function cta({ rotulo = 'Próximo passo', titulo, texto, botao = 'Faça sua pré
         <p>${texto}</p>
       </div>
       <div class="acoes">
-        <a class="btn btn-verde" href="${href}" target="_blank" rel="noreferrer"${produto ? ` data-produto="${produto}"` : ''}>${I.zap}${botao}</a>
+        <a class="btn btn-verde" href="${href}"${/^https?:/.test(href) ? ' target="_blank" rel="noreferrer"' : ''}${produto ? ` data-produto="${produto}"` : ''}>${I.zap}${botao}</a>
       </div>
     </div>
   </div>
@@ -429,7 +431,7 @@ a.addEventListener('mouseleave',function(){pop.classList.remove('on')})});})();
 
 const lista = ks => ks.map(k => `<li>${ITENS[k][1]}</li>`).join('');
 const btnPlano = (p, txt = 'Quero o ' + p.nome, cls = 'btn-verde') =>
-  `<a class="btn ${cls} btn-bloco" href="${waPlano(p.nome)}" target="_blank" rel="noreferrer" data-produto="${p.produto}">${I.zap}${txt}</a>`;
+  `<a class="btn ${cls} btn-bloco" href="${formPlano(p.nome)}" data-produto="${p.produto}">${I.zap}${txt}</a>`;
 const preco = (p, prefixo = 'à vista') => p.promo
   ? `<div class="promo-card"><span class="promo-selo">Promoção</span>${p.de ? `<p class="promo-de">De <s>${p.de}</s></p>` : ''}<div class="preco">${p.preco}</div><p class="promo-pix">à vista no Pix${p.de ? ` · <b>economize US$ ${(parseInt(p.de.replace(/\D/g,''))-parseInt(p.preco.replace(/\D/g,''))).toLocaleString('pt-BR')}</b>` : ''}</p>${p.parc ? `<div class="promo-parc"><span>ou</span><b>${p.parc}</b><small>20% de entrada + 6x sem juros</small></div>` : ''}<p class="promo-nota">*Câmbio, spread e IOF do dia</p></div>`
   : `<div class="preco"><small>${p.de ? `De <s>${p.de}</s> por` : prefixo}</small>${p.preco}</div>${p.parc ? `<p class="parc">ou <b>${p.parc}</b> com 20% de entrada + 6x sem juros no cartão</p>` : ''}<p class="promo-nota">*Câmbio, spread e IOF do dia</p>`;
@@ -518,7 +520,7 @@ ${topo()}
       <h1>Seu próximo capítulo <em>começa no Paraguai.</em></h1>
       <p class="sub">Residência, cédula, RUC, conta bancária e estrutura patrimonial, conduzidos do começo ao fim por uma equipe brasileira em Assunção. <b>Com segurança, estratégia e exclusividade.</b></p>
       <div class="acoes">
-        <a class="btn btn-verde" href="${WA}" target="_blank" rel="noreferrer">${I.zap}Faça sua pré-inscrição</a>
+        <a class="btn btn-verde" href="${FORM}">${I.zap}Faça sua pré-inscrição</a>
         <a class="capa-link" href="#planos">Ver os planos <span aria-hidden="true">→</span></a>
       </div>
       <img class="capa-mob" src="/pg-preview-branca/assets/site/capa-branca-mob.jpg?v=2" alt="Dr. Rafael Lorenzatto, fundador e CEO da Paraguai Global Group" />
@@ -553,7 +555,7 @@ ${topo()}
       </div>
       <div class="hist-num rev">${NUMEROS_ANIM.map(([pre, n, suf, t]) => `<div><b>${pre}<span class="conta" data-alvo="${n}">${n}</span>${suf}</b><span>${t}</span></div>`).join('')}</div>
       <div class="hist-pe rev">
-        <div class="hist-redes">${REDES.map(([r, h, u]) => `<a href="${u}" target="_blank" rel="noreferrer" aria-label="${r} ${h}" title="${r} ${h}">${ICO_REDE[r]}</a>`).join('')}<span>Siga o Rafael</span></div>
+        <div class="hist-redes"><span>Siga nas redes</span>${REDES.map(([r, h, u]) => `<a href="${u}" target="_blank" rel="noreferrer" aria-label="${r} ${h}">${ICO_REDE[r]}<em>${h.replace('Rafael Lorenzatto', r)}</em></a>`).join('')}</div>
         <a class="aut-mais" href="/pg-preview-branca/sobre/">Conheça a história completa <span aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -603,7 +605,7 @@ ${topo()}
     </div>
     <div class="grade g2" style="margin-top:18px">
       <figure class="foto" style="aspect-ratio:16/10;margin:0"><img src="/pg-preview-branca/assets/site/assuncao-aerea.webp" alt="Vista aérea de Assunção" loading="lazy" /><figcaption>Assunção · Paraguai</figcaption></figure>
-      <figure class="foto" style="aspect-ratio:16/10;margin:0"><img src="/pg-preview-branca/assets/site/motorista.webp" alt="Interior do carro usado nos deslocamentos" loading="lazy" /><figcaption>Você acompanhado em cada etapa</figcaption></figure>
+      <figure class="foto" style="aspect-ratio:16/10;margin:0"><img src="/pg-preview-branca/assets/site/acompanhamento.webp" alt="Casal recebido pelo motorista no aeroporto de Assunção" loading="lazy" style="object-fit:cover;width:100%;height:100%" /><figcaption>Recebido desde a chegada em Assunção</figcaption></figure>
     </div>
   </div>
 </section>
@@ -866,6 +868,7 @@ ${topo()}
     var l=['Olá! Fiz a pré-inscrição pelo site.','','*Nome:* '+val('nome'),'*Cidade:* '+val('cidade'),'*Objetivo:* '+val('objetivo'),'*Quando:* '+val('prazo'),'*Pessoas:* '+pessoas,'*Atividade:* '+val('atividade'),'*Interesse:* '+val('servico')];
     if(val('patrimonio'))l.push('*Patrimônio:* '+val('patrimonio'));
     if(val('conheceu'))l.push('*Conheceu por:* '+val('conheceu'));
+    var pl=new URLSearchParams(location.search).get('plano');if(pl)l.splice(2,0,'*Plano de interesse:* '+pl);
     try{if(window.fbq)fbq('track','Lead');if(window.gtag)gtag('event','generate_lead')}catch(x){}
     window.open('https://wa.me/5511924771370?text='+encodeURIComponent(l.join('\\n')),'_blank');
   });
@@ -1125,7 +1128,7 @@ ${inclusos}
     </div>
   </div>
 </section>
-${cta({ rotulo: `Plano ${p.nome}`, titulo: `Pronto para começar <span class="ouro">o seu ${p.nome}?</span>`, texto: `${p.de ? `De ${p.de} por ` : ''}${p.preco} à vista, por pessoa. Responda a pré-inscrição e fale com a equipe no WhatsApp.`, href: waPlano(p.nome), produto: p.produto })}
+${cta({ rotulo: `Plano ${p.nome}`, titulo: `Pronto para começar <span class="ouro">o seu ${p.nome}?</span>`, texto: `${p.de ? `De ${p.de} por ` : ''}${p.preco} à vista, por pessoa. Responda a pré-inscrição e fale com a equipe no WhatsApp.`, href: formPlano(p.nome), produto: p.produto })}
 ${rodape()}${SCRIPTS}`;
 }
 
@@ -1596,6 +1599,7 @@ ${topo('parceiros')}
         <div class="pgf-opts dois">
           ${['Escritório de advocacia', 'Contabilidade', 'Consultoria / assessoria de investimentos', 'Corretora de imóveis', 'Agência de viagem / intercâmbio', 'Criador de conteúdo / comunidade', 'Despachante / documentação', 'Outro'].map(v => opt('area', v)).join('')}
         </div>
+        <label class="pgf-campo" id="pcf-outro" hidden style="margin-top:14px">Qual é a sua área?<input name="area_outro" type="text" placeholder="Ex.: corretora de seguros, clínica, igreja, coworking"></label>
         <span class="pgf-q">Porte da sua operação</span>
         <div class="pgf-opts dois">
           ${['Atuo sozinho(a)', '2 a 10 pessoas', '11 a 50 pessoas', 'Mais de 50 pessoas'].map(v => opt('porte', v)).join('')}
@@ -1635,11 +1639,14 @@ ${topo('parceiros')}
   </div>
 </section>
 ${css}
+<style>.zap-fixo{display:none!important}</style>
 <script>
 (function(){
   var f=document.getElementById('pcf');if(!f)return;
   var passo=1,total=3,err=document.getElementById('pgf-err'),volt=document.getElementById('pgf-voltar'),prox=document.getElementById('pgf-prox');
   function val(n){var e=f.querySelector('[name="'+n+'"]:checked')||f.querySelector('input[type=text][name="'+n+'"]');return e?e.value.trim():''}
+  var ao=document.getElementById('pcf-outro');
+  f.querySelectorAll('[name="area"]').forEach(function(r){r.addEventListener('change',function(){ao.hidden=val('area')!=='Outro';if(!ao.hidden)ao.querySelector('input').focus()})});
   function vals(n){return [].map.call(f.querySelectorAll('[name="'+n+'"]:checked'),function(e){return e.value})}
   function mostra(){
     f.querySelectorAll('fieldset').forEach(function(s){s.hidden=+s.dataset.step!==passo});
@@ -1652,6 +1659,7 @@ ${css}
   var exige={1:[['area','sua área'],['porte','o porte']],2:[['clientes','quantos clientes'],['indicacoes','quantas indicações']],3:[['nome','seu nome'],['cidade','sua cidade'],['email','seu e-mail']]};
   function ok(){var falta=exige[passo].filter(function(x){return !val(x[0])});
     if(!falta.length&&passo===3&&!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(val('email'))){err.textContent='Confira o seu e-mail.';err.hidden=false;return false}
+    if(!falta.length&&passo===1&&val('area')==='Outro'&&!val('area_outro'))falta=[['area_outro','qual é a sua área']];
     if(falta.length){err.textContent='Falta informar: '+falta.map(function(x){return x[1]}).join(', ')+'.';err.hidden=false;return false}return true}
   volt.onclick=function(){passo--;mostra()};
   f.addEventListener('submit',function(e){
@@ -1659,7 +1667,7 @@ ${css}
     if(passo<total){passo++;mostra();f.scrollIntoView({behavior:'smooth',block:'start'});return}
     var l=['Olá! Quero ser *parceiro* da Paraguai Global Group (cadastro pelo site).','','*Nome:* '+val('nome')];
     if(val('empresa'))l.push('*Empresa:* '+val('empresa'));
-    l.push('*Cidade:* '+val('cidade'),'*E-mail:* '+val('email'),'*Área:* '+val('area'),'*Porte:* '+val('porte'),'*Clientes ativos:* '+val('clientes'),'*Indicações/mês:* '+val('indicacoes'));
+    l.push('*Cidade:* '+val('cidade'),'*E-mail:* '+val('email'),'*Área:* '+(val('area')==='Outro'?'Outro: '+val('area_outro'):val('area')),'*Porte:* '+val('porte'),'*Clientes ativos:* '+val('clientes'),'*Indicações/mês:* '+val('indicacoes'));
     if(vals('demanda').length)l.push('*Clientes perguntam sobre:* '+vals('demanda').join(', '));
     if(val('site'))l.push('*Instagram/site:* '+val('site'));
     try{if(window.fbq)fbq('track','Lead',{content_name:'parceiro'});if(window.gtag)gtag('event','generate_lead',{lead_type:'parceiro'})}catch(x){}
